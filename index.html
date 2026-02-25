@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STEM Study Skills & Cognitive Assessment</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body { font-family: Arial, sans-serif; margin: 20px; background: #f0f8ff; }
+h1, h2 { text-align: center; color: #333; }
+.section { background: #fff; padding: 20px; margin-bottom: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);}
+label { display: block; margin: 5px 0; }
+input[type=checkbox] { margin-right: 10px; }
+input[type=number], input[type=text] { width: 60px; margin-left: 10px; padding:3px; }
+textarea { width: 100%; height: 100px; margin-top: 10px; padding: 10px; font-size: 14px; border-radius: 5px; border: 1px solid #ccc; }
+button { padding: 10px 20px; font-size: 16px; margin-top: 10px; cursor: pointer; background-color: #0077b6; color: #fff; border: none; border-radius: 5px; margin-right: 10px;}
+button:hover { background-color: #0096c7; }
+canvas { margin-top: 20px; }
+.clear-button { background-color: #d90429; }
+.clear-button:hover { background-color: #ff0000; }
+</style>
+</head>
+<body>
+
+<h1>STEM Study Skills & Cognitive Assessment</h1>
+
+<!-- Study Techniques Descriptions -->
+<div class="section">
+  <h2>Study Techniques Descriptions</h2>
+  <ul>
+    <li><strong>Pomodoro:</strong> Study in focused short sessions with breaks to improve concentration.</li>
+    <li><strong>Feynman:</strong> Explain concepts in your own words or teach someone to deepen understanding.</li>
+    <li><strong>Summarization:</strong> Condense lessons into shorter notes or key points for easier recall.</li>
+    <li><strong>Memorization:</strong> Use repetition, mnemonics, or flashcards to retain important facts.</li>
+    <li><strong>Practice Testing:</strong> Take quizzes or sample tests to reinforce learning and identify gaps.</li>
+  </ul>
+</div>
+
+<!-- Cognitive Skills Descriptions -->
+<div class="section">
+  <h2>Cognitive Skills Descriptions</h2>
+  <ul>
+    <li><strong>Knowledge:</strong> Ability to recall facts, terms, and definitions.</li>
+    <li><strong>Comprehension:</strong> Understand and explain concepts in your own words.</li>
+    <li><strong>Application:</strong> Use learned knowledge in real-life situations.</li>
+    <li><strong>Analysis:</strong> Break down ideas and identify patterns or relationships.</li>
+    <li><strong>Synthesis:</strong> Combine information to form new insights.</li>
+    <li><strong>Evaluation:</strong> Judge accuracy, reliability, or quality of solutions and ideas.</li>
+  </ul>
+</div>
+
+<!-- Study Techniques -->
+<div class="section">
+  <h2>Select Study Techniques You Use</h2>
+  <label><input type="checkbox" id="techPomodoro"> Pomodoro</label>
+  <label><input type="checkbox" id="techFeynman"> Feynman</label>
+  <label><input type="checkbox" id="techSummarization"> Summarization</label>
+  <label><input type="checkbox" id="techMemorization"> Memorization</label>
+  <label><input type="checkbox" id="techPracticeTesting"> Practice Testing</label>
+</div>
+
+<!-- Cognitive Skills Rating -->
+<div class="section">
+  <h2>Rate Your Cognitive Skills (1-4)</h2>
+  <label>Knowledge: <input type="number" min="1" max="4" value="3" id="knowledge"></label>
+  <label>Comprehension: <input type="number" min="1" max="4" value="3" id="comprehension"></label>
+  <label>Application: <input type="number" min="1" max="4" value="3" id="application"></label>
+  <label>Analysis: <input type="number" min="1" max="4" value="3" id="analysis"></label>
+  <label>Synthesis: <input type="number" min="1" max="4" value="3" id="synthesis"></label>
+  <label>Evaluation: <input type="number" min="1" max="4" value="3" id="evaluation"></label>
+  <button onclick="calculateResults()">Calculate Results</button>
+</div>
+
+<!-- Practice Techniques -->
+<div class="section">
+  <h2>Practice Study Techniques</h2>
+  <p>Click a technique to practice and improve your cognitive skills:</p>
+  <button onclick="practiceTechnique('Pomodoro')">Practice Pomodoro</button>
+  <button onclick="practiceTechnique('Feynman')">Practice Feynman</button>
+  <button onclick="practiceTechnique('Summarization')">Practice Summarization</button>
+  <button onclick="practiceTechnique('Memorization')">Practice Memorization</button>
+  <button onclick="practiceTechnique('Practice Testing')">Practice Testing</button>
+</div>
+
+<!-- Notes & Reflection -->
+<div class="section">
+  <h2>Notes & Reflection</h2>
+  <textarea id="studyNotes" placeholder="Write your notes here..."></textarea>
+  <button onclick="saveNotes()">Save Notes</button>
+</div>
+
+<!-- Study Tools -->
+<div class="section">
+  <h2>Study Tools</h2>
+
+  <!-- Timer -->
+  <div>
+    <h3>Study Timer</h3>
+    <label>Minutes: <input type="number" id="timerMinutes" min="1" value="25"></label>
+    <button onclick="startTimer()">Start Timer</button>
+    <p id="timerDisplay">00:00</p>
+  </div>
+
+  <!-- Note Summarization -->
+  <div>
+    <h3>Summarize Your Notes</h3>
+    <textarea id="notesInput" placeholder="Type your notes here..."></textarea>
+    <button onclick="summarizeNotes()">Summarize</button>
+    <p><strong>Summary:</strong></p>
+    <p id="notesSummary"></p>
+  </div>
+
+  <!-- Practice Test -->
+  <div>
+    <h3>Create a Practice Test</h3>
+    <textarea id="testInput" placeholder="Enter questions in format: Question? | Answer"></textarea>
+    <button onclick="createTest()">Create Test</button>
+    <div id="testArea"></div>
+  </div>
+
+  <!-- Mnemonic Maker -->
+  <div>
+    <h3>Mnemonic Maker</h3>
+    <p>Enter your words separated by commas (e.g., Sun, Moon, Earth):</p>
+    <input type="text" id="mnemonicInput" placeholder="Enter words here..." style="width:80%; padding:5px;">
+    <button onclick="generateMnemonic()">Generate Mnemonic</button>
+    <p><strong>Mnemonic:</strong> <span id="mnemonicOutput" style="color:blue;"></span></p>
+  </div>
+</div>
+
+<!-- Results -->
+<div class="section">
+  <h2>Your Results</h2>
+  <canvas id="cognitiveChart" width="400" height="200"></canvas>
+  <p id="techniquesUsed"></p>
+  <p id="interpretation"></p>
+</div>
+
+<!-- Recommendations -->
+<div class="section">
+  <h2>Suggested Study Techniques</h2>
+  <p id="recommendations">Your recommendations will appear here.</p>
+  <button onclick="suggestTechniques()">Get Suggestions</button>
+</div>
+
+<!-- Clear Progress -->
+<div class="section">
+  <h2>Clear Progress</h2>
+  <button class="clear-button" onclick="clearProgress()">Clear Progress</button>
+</div>
+
+<script>
+// --- Initialization ---
+window.onload = function() {
+  let skills = JSON.parse(localStorage.getItem("studentData")) || {
+    Knowledge:3,Comprehension:3,Application:3,Analysis:3,Synthesis:3,Evaluation:3,techniques:[],notes:""
+  };
+  // Populate inputs
+  document.getElementById("knowledge").value = skills.Knowledge;
+  document.getElementById("comprehension").value = skills.Comprehension;
+  document.getElementById("application").value = skills.Application;
+  document.getElementById("analysis").value = skills.Analysis;
+  document.getElementById("synthesis").value = skills.Synthesis;
+  document.getElementById("evaluation").value = skills.Evaluation;
+  document.getElementById("studyNotes").value = skills.notes;
+
+  // Check techniques
+  if(skills.techniques.includes("Pomodoro")) document.getElementById("techPomodoro").checked = true;
+  if(skills.techniques.includes("Feynman")) document.getElementById("techFeynman").checked = true;
+  if(skills.techniques.includes("Summarization")) document.getElementById("techSummarization").checked = true;
+  if(skills.techniques.includes("Memorization")) document.getElementById("techMemorization").checked = true;
+  if(skills.techniques.includes("Practice Testing")) document.getElementById("techPracticeTesting").checked = true;
+
+  calculateResults();
+}
+
+// --- Results ---
+function calculateResults() {
+  const skills = {Knowledge:parseFloat(document.getElementById("knowledge").value),
+                  Comprehension:parseFloat(document.getElementById("comprehension").value),
+                  Application:parseFloat(document.getElementById("application").value),
+                  Analysis:parseFloat(document.getElementById("analysis").value),
+                  Synthesis:parseFloat(document.getElementById("synthesis").value),
+                  Evaluation:parseFloat(document.getElementById("evaluation").value)};
+  const techniques = [];
+  if(document.getElementById("techPomodoro").checked) techniques.push("Pomodoro");
+  if(document.getElementById("techFeynman").checked) techniques.push("Feynman");
+  if(document.getElementById("techSummarization").checked) techniques.push("Summarization");
+  if(document.getElementById("techMemorization").checked) techniques.push("Memorization");
+  if(document.getElementById("techPracticeTesting").checked) techniques.push("Practice Testing");
+  const notes = document.getElementById("studyNotes").value;
+  const studentData = {...skills, techniques, notes};
+  localStorage.setItem("studentData", JSON.stringify(studentData));
+
+  document.getElementById("techniquesUsed").innerHTML = "<strong>Study Techniques Used:</strong> "+(techniques.length?techniques.join(", "):"None");
+  const composite = Object.values(skills).reduce((a,b)=>a+b,0)/6;
+  let interpretation = composite>=3?"High Level of Cognitive Skills":composite>=2?"Moderate Level":"Low Level";
+  document.getElementById("interpretation").innerHTML = `<strong>Composite Mean: ${composite.toFixed(2)} → ${interpretation}</strong>`;
+
+  // Chart
+  const ctx = document.getElementById('cognitiveChart').getContext('2d');
+  if(window.cognitiveChart) window.cognitiveChart.destroy();
+  window.cognitiveChart = new Chart(ctx,{type:'bar',data:{labels:Object.keys(skills),datasets:[{label:'Cognitive Skills (1-4)',data:Object.values(skills),backgroundColor:'royalblue'}]},options:{scales:{y:{suggestedMin:0,suggestedMax:4}},plugins:{legend:{display:false}}}});
+}
+
+// --- Practice ---
+function practiceTechnique(tech) {
+  let skills = JSON.parse(localStorage.getItem("studentData"));
+  switch(tech){
+    case "Pomodoro": skills.Application=Math.min(4,skills.Application+0.2); skills.Analysis=Math.min(4,skills.Analysis+0.2); break;
+    case "Feynman": skills.Comprehension=Math.min(4,skills.Comprehension+0.3); skills.Analysis=Math.min(4,skills.Analysis+0.2); break;
+    case "Summarization": skills.Comprehension=Math.min(4,skills.Comprehension+0.2); skills.Synthesis=Math.min(4,skills.Synthesis+0.2); break;
+    case "Memorization": skills.Knowledge=Math.min(4,skills.Knowledge+0.2); skills.Comprehension=Math.min(4,skills.Comprehension+0.1); break;
+    case "Practice Testing": skills.Evaluation=Math.min(4,skills.Evaluation+0.3); skills.Application=Math.min(4,skills.Application+0.2); break;
+  }
+  if(!skills.techniques.includes(tech)) skills.techniques.push(tech);
+  localStorage.setItem("studentData", JSON.stringify(skills));
+
+  // Update inputs
+  document.getElementById("knowledge").value=skills.Knowledge.toFixed(1);
+  document.getElementById("comprehension").value=skills.Comprehension.toFixed(1);
+  document.getElementById("application").value=skills.Application.toFixed(1);
+  document.getElementById("analysis").value=skills.Analysis.toFixed(1);
+  document.getElementById("synthesis").value=skills.Synthesis.toFixed(1);
+  document.getElementById("evaluation").value=skills.Evaluation.toFixed(1);
+  calculateResults();
+}
+
+// --- Notes ---
+function saveNotes() {
+  let studentData=JSON.parse(localStorage.getItem("studentData"))||{};
+  studentData.notes=document.getElementById("studyNotes").value;
+  localStorage.setItem("studentData", JSON.stringify(studentData));
+  alert("Notes saved!");
+}
+
+// --- Clear ---
+function clearProgress() {
+  if(confirm("Reset all progress?")) { localStorage.removeItem("studentData"); location.reload(); }
+}
+
+// --- Recommendations ---
+function suggestTechniques() {
+  let skills=JSON.parse(localStorage.getItem("studentData"));
+  if(!skills) return;
+  const rec=[];
+  if(skills.Knowledge<3) rec.push("Memorization");
+  if(skills.Comprehension<3) rec.push("Feynman or Summarization");
+  if(skills.Application<3) rec.push("Pomodoro or Practice Testing");
+  if(skills.Analysis<3) rec.push("Feynman or Pomodoro");
+  if(skills.Synthesis<3) rec.push("Summarization or Feynman");
+  if(skills.Evaluation<3) rec.push("Practice Testing");
+  document.getElementById("recommendations").innerHTML=rec.length?"<strong>Recommended Techniques:</strong> "+rec.join(", "):"<strong>All skills strong! Keep practicing.</strong>";
+}
+
+// --- Timer ---
+let timerInterval;
+function startTimer() {
+  clearInterval(timerInterval);
+  let minutes=parseInt(document.getElementById("timerMinutes").value);
+  let timeLeft=minutes*60;
+  function updateDisplay() {
+    let m=Math.floor(timeLeft/60).toString().padStart(2,'0');
+    let s=(timeLeft%60).toString().padStart(2,'0');
+    document.getElementById("timerDisplay").textContent=`${m}:${s}`;
+  }
+  updateDisplay();
+  timerInterval=setInterval(()=>{
+    timeLeft--;
+    updateDisplay();
+    if(timeLeft<=0){ clearInterval(timerInterval); alert("Time is up!"); }
+  },1000);
+}
+
+// --- Summarize Notes ---
+function summarizeNotes() {
+  let text=document.getElementById("notesInput").value;
+  if(!text) return alert("Enter notes first.");
+  let paras=text.split('\n').filter(p=>p.trim()!=='');
+  let summary=paras.map(p=>p.split(/[.!?]/)[0]).join('. ') + '.';
+  document.getElementById("notesSummary").textContent=summary;
+}
+
+// --- Practice Test ---
+function createTest() {
+  let input=document.getElementById("testInput").value;
+  if(!input) return alert("Enter questions and answers.");
+  let lines=input.split('\n').filter(l=>l.includes('|'));
+  let html='';
+  lines.forEach((line,index)=>{
+    let [q,a]=line.split('|').map(x=>x.trim());
+    html+=`<div style="border:2px solid #0077b6; padding:15px; margin-bottom:15px; border-radius:10px; background:#f0f8ff;">
+             <p><strong>Q${index+1}:</strong> ${q}</p>
+             <button onclick="toggleAnswer('answer${index}')">Show Answer</button>
+             <p id="answer${index}" style="display:none; border:1px dashed green; padding:10px; margin-top:10px; border-radius:5px; background:#e6ffed;">
+               <strong>Answer:</strong> ${a}
+             </p>
+           </div>`;
+  });
+  document.getElementById("testArea").innerHTML=html;
+}
+
+function toggleAnswer(id) {
+  let elem=document.getElementById(id);
+  elem.style.display = elem.style.display==='none'?'block':'none';
+}
+
+// --- Mnemonic Maker ---
+function generateMnemonic() {
+  let input=document.getElementById("mnemonicInput").value;
+  if(!input.trim()) return alert("Please enter words.");
+  let words=input.split(',').map(w=>w.trim()).filter(w=>w.length>0);
+  let letters=words.map(w=>w[0].toUpperCase());
+  document.getElementById("mnemonicOutput").textContent=letters.join('-');
+}
+</script>
+</body>
+</html>
